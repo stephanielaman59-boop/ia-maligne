@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b1f">
+<title>IA MALIGNE</title>
+<style>
+:root{color-scheme:dark;--n:#090b1f;--v:#803BFF;--c:#14173a;--t:#f4f3ff;--m:#b4b3d8;--l:#ffffff17;--g:linear-gradient(120deg,#803BFF,#4f5dff)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--t);font:16px/1.6 system-ui,Roboto,sans-serif;background:radial-gradient(90% 45% at 50% 0,#803bff40,transparent),var(--n) ;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header,main,footer{max-width:960px;margin:auto;padding:16px}a{color:#c9b0ff}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--t);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--g);box-shadow:0 0 24px #803bffaa}.logo b{color:#a97bff}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0d1030ee;border-top:1px solid var(--l);backdrop-filter:blur(12px);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;font-size:.72rem;padding:5px 0;border-radius:14px;color:var(--m);text-decoration:none}
+nav a.on{color:#fff;background:#803bff38}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:20px 0 12px}h2{margin:32px 0 12px;font-size:1.3rem}
+.hero{text-align:center;padding:24px 0 8px}.hero h1{background:linear-gradient(100deg,#fff 30%,#b58cff,#7d9bff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--m)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.cats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.card,form,.box{background:linear-gradient(160deg,#ffffff0f,#ffffff05),var(--c);border:1px solid var(--l);border-radius:20px;padding:16px}
+a.card{display:flex;gap:12px;align-items:center;color:var(--t);text-decoration:none;transition:.2s}.cats a.card{flex-direction:column;align-items:flex-start}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:#a97bff;box-shadow:0 10px 30px #803bff40}a.card:active{transform:scale(.97)}
+.card small{display:block;color:var(--m);line-height:1.4}.ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--g)}
+label{display:block;margin-top:12px;font-weight:600}
+input,textarea,select{width:100%;margin-top:4px;padding:13px;border-radius:12px;border:1px solid #ffffff2b;background:#0b0e28;color:var(--t);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #a97bff}
+button,.cta{display:inline-block;margin:14px 8px 0 0;padding:13px 22px;border:0;border-radius:99px;background:var(--g);color:#fff;font:inherit;font-weight:700;text-decoration:none;box-shadow:0 8px 24px #803bff59;transition:.2s;cursor:pointer}
+button:hover,.cta:hover{filter:brightness(1.15);transform:translateY(-2px)}button:active,.cta:active{transform:scale(.96)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--c);border:1px solid #803bff66;border-radius:16px;padding:16px}
+footer{color:var(--m);font-size:.9rem;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="logo" href="#"><i></i><span>IA <b>MALIGNE</b></span></a></header>
+<nav><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Accueil</a><a href="#outils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Outils</a><a href="#espace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Résultats</a><a href="#offres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z"/></svg>Offres</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</a></nav>
+<main id="app"></main>
+<footer><a href="#apropos">À propos</a> &nbsp; <a href="#legal">Mentions légales et confidentialité</a></footer>
+<script>
+const EMAIL=""; // votre adresse de contact entre les guillemets
+const L=s=>s.split(/\n|;/).map(x=>x.trim()).filter(Boolean);
+const B=s=>L(s).map(x=>"• "+x).join("\n")||"• (à compléter)";
+const N=s=>parseFloat(String(s).replace(",","."))||0;
+const E=n=>n.toFixed(2).replace(".",",")+" €";
+const amounts=s=>L(s).map(l=>{const m=l.match(/^(.*?)[\s:=]+(\d+(?:[.,]\d+)?)\s*€?$/);return m?[m[1],N(m[2])]:null}).filter(Boolean);
+const sum=a=>a.reduce((t,x)=>t+x[1],0);
+const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const mix=a=>[...a].sort(()=>Math.random()-.5);
+const hint="Une ligne par élément, avec le montant. Ex : Loyer 600";
+const letter=(who,to,obj,body)=>`${who}\n\nÀ l'attention de ${to}\n\nObjet : ${obj}\n\nMadame, Monsieur,\n\n${body}\n\nJe vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\n\n${who}`;
+const post=(s,p,a,tags)=>`${s}\n\n${p}\n\n👉 ${a}${tags?"\n\n#"+s.split(/\s+/).slice(0,3).join("").replace(/[^\p{L}\d]/gu,"")+" #astuces #quotidien":""}`;
+// [catégorie, nom, description, champs "libellé|type|options", fonction]
+const T=[
+["Emploi","Générateur de CV","Un CV clair à copier.",["Nom complet","Poste visé","Téléphone et email","Expériences|a","Formations|a","Compétences|a"],v=>`${v[0].toUpperCase()}\n${v[1]}\n${v[2]}\n\nEXPÉRIENCES\n${B(v[3])}\n\nFORMATIONS\n${B(v[4])}\n\nCOMPÉTENCES\n${B(v[5])}`],
+["Emploi","Lettre de motivation","Une lettre structurée.",["Nom complet","Entreprise","Poste","Vos deux points forts","Une réussite concrète|a"],v=>letter(v[0],v[1],"candidature au poste de "+v[2],`Votre offre de ${v[2]} a retenu toute mon attention. Mes points forts sont les suivants : ${v[3]}.\n\nUn exemple concret : ${v[4]}\n\nJe souhaite mettre ces qualités au service de ${v[1]} et serais ravi(e) d'en parler lors d'un entretien.`)],
+["Emploi","Préparation d'entretien","Questions et pistes de réponse.",["Poste","Entreprise","Votre point fort"],v=>`1. Présentez-vous.\n→ Parcours, ${v[2]}, puis lien avec le poste de ${v[0]}.\n2. Pourquoi ${v[1]} ?\n→ Citez un fait précis trouvé sur leur site.\n3. Votre principale qualité ?\n→ ${v[2]}, avec un exemple vécu.\n4. Un défaut ?\n→ Un vrai, et ce que vous faites pour progresser.\n5. Une difficulté surmontée ?\n→ Situation, action, résultat.\n6. Vos questions ?\n→ « À quoi ressemble une semaine type ? »`],
+["Emploi","Vérificateur de CV","Contrôle les points essentiels (pas une relecture humaine).",["Collez votre CV|a"],v=>{const s=v[0],c=[[/@/,"Ajoutez un email"],[/\d([\s.]?\d){8}/,"Ajoutez un téléphone"],[/exp[ée]rience/i,"Ajoutez une rubrique Expériences"],[/formation|dipl/i,"Ajoutez une rubrique Formation"],[/comp[ée]tence/i,"Ajoutez une rubrique Compétences"],[/\d+\s?(%|€|clients|personnes|ans)/i,"Chiffrez vos résultats"]],m=c.filter(x=>!x[0].test(s)).map(x=>x[1]),w=s.trim().split(/\s+/).length;if(w<120)m.push("CV très court : détaillez vos missions");if(w>700)m.push("CV long : visez une page");return `${w} mots\n\n${m.length?"À améliorer :\n"+B(m.join("\n")):"Les points de base sont présents."}`}],
+["Argent","Budget mensuel","Revenus, dépenses et reste.",["Revenus du mois (€)|n","Dépenses ("+hint+")|a"],v=>{const a=amounts(v[1]),r=N(v[0])-sum(a);return `Dépenses : ${E(sum(a))}\nReste : ${E(r)}${r<0?"\n⚠️ Vous dépensez plus que vos revenus.":""}`}],
+["Argent","Économiser","Ce que rapporte une réduction.",["Dépenses réductibles ("+hint+")|a","Réduction visée|s|10,20,30"],v=>{const a=amounts(v[0]).sort((x,y)=>y[1]-x[1]),p=N(v[1])/100;return a.map(x=>`• ${x[0]} : ${E(x[1]*p)} par mois`).join("\n")+`\n\nTotal possible : ${E(sum(a)*p*12)} par an`}],
+["Argent","Comparer deux mois","Voir ce qui a changé.",["Mois précédent ("+hint+")|a","Ce mois-ci|a"],v=>{const a=amounts(v[0]),b=amounts(v[1]),k=[...new Set([...a,...b].map(x=>x[0].toLowerCase()))],g=(l,n)=>sum(l.filter(x=>x[0].toLowerCase()===n));return k.map(n=>{const d=g(b,n)-g(a,n);return `${n} : ${d>0?"+":""}${E(d)}`}).join("\n")+`\n\nÉcart total : ${E(sum(b)-sum(a))}`}],
+["Argent","Objectif d'épargne","Combien mettre chaque mois.",["Objectif (€)|n","Déjà épargné (€)|n","Nombre de mois|n"],v=>`Il faut mettre ${E(Math.max(0,N(v[0])-N(v[1]))/Math.max(1,N(v[2])))} par mois.`],
+["Vie quotidienne","Menus de la semaine","Sept jours d'idées.",["Régime|s|Varié,Végétarien"],v=>{let m=["Omelette et salade","Soupe de légumes et tartines","Pâtes à la tomate","Riz aux légumes","Lentilles aux carottes","Gratin de courgettes","Quiche aux poireaux","Semoule aux pois chiches","Pommes de terre et fromage blanc"];if(v[0]==="Varié")m=m.concat("Poulet et haricots verts","Poisson et riz","Hachis parmentier","Dinde à la crème","Chili");const a=mix(m),b=mix(m);return days.map((d,i)=>`${d}\nMidi : ${a[i]}\nSoir : ${b[i]===a[i]?b[7]:b[i]}`).join("\n\n")}],
+["Vie quotidienne","Liste de courses","Regroupe et dédoublonne.",["Articles (un par ligne)|a"],v=>[...new Set(L(v[0]).map(x=>x.toLowerCase()))].sort().map(x=>"☐ "+x).join("\n")],
+["Vie quotidienne","Organisateur familial","Répartit les tâches.",["Prénoms (séparés par ;)","Tâches (une par ligne)|a"],v=>{const p=L(v[0]),t=L(v[1]);return p.map((n,i)=>n+"\n"+B(t.filter((_,j)=>j%p.length===i).join("\n")||"Libre")).join("\n\n")}],
+["Vie quotidienne","Planning du jour","Horaires par blocs.",["Heure de début|s|6,7,8,9,10","Tâches par priorité|a","Durée par tâche (minutes)|s|30,45,60,90"],v=>{let m=N(v[0])*60;const h=x=>Math.floor(x/60)%24+"h"+String(x%60).padStart(2,"0");return L(v[1]).map(t=>{const s=`${h(m)} à ${h(m+=N(v[2]))} : ${t}`;m+=10;return s}).join("\n")}],
+["Réseaux sociaux","Publication Facebook","Un post prêt à adapter.",["Sujet","Message principal|a","Action demandée"],v=>post(v[0],v[1],v[2])],
+["Réseaux sociaux","Publication Instagram","Légende et mots-clés.",["Sujet","Message principal|a","Action demandée"],v=>post("✨ "+v[0],v[1],v[2],true)],
+["Réseaux sociaux","Script vidéo","Trame de 30 secondes.",["Sujet","Problème","Solution"],v=>`0-3 s (accroche) : « ${v[1]} ? Regarde ça. »\n3-10 s : montre le problème.\n10-25 s : ${v[2]}\n25-30 s : « Abonne-toi pour d'autres astuces sur ${v[0]}. »`],
+["Réseaux sociaux","Idées de contenu","Dix angles à tourner.",["Votre thème"],v=>["3 erreurs fréquentes","Avant / après","Le guide débutant","Une question qu'on me pose","Mon astuce préférée","Vrai ou faux","Les coulisses","Sondage","Mon pire raté","La liste à enregistrer"].map((x,i)=>`${i+1}. ${x} : ${v[0]}`).join("\n")],
+["Assistant personnel","Rédacteur de courrier","Résiliation, réclamation, demande.",["Votre nom et adresse","Destinataire","Type|s|Résiliation,Réclamation,Demande","Détails|a"],v=>letter(v[0],v[1],v[2],`Je vous adresse cette ${v[2].toLowerCase()} concernant le point suivant :\n${v[3]}\n\nJe vous remercie de me confirmer par écrit la suite donnée.`)],
+["Assistant personnel","Assistant de recherche","Prépare vos recherches.",["Sujet"],v=>{const q=encodeURIComponent(v[0]);return `Google : https://www.google.com/search?q=${q}\nWikipédia : https://fr.wikipedia.org/w/index.php?search=${q}\nArticles scientifiques : https://scholar.google.com/scholar?q=${q}\n\nÀ vérifier : qui écrit, à quelle date, et si une seconde source confirme.`}],
+["Assistant personnel","Organisateur de projet","Étapes et échéances.",["Projet","Date de fin|d","Étapes (une par ligne)|a"],v=>{const s=L(v[2]),a=Date.now(),z=new Date(v[1]).getTime();return v[0]+"\n\n"+s.map((x,i)=>`☐ ${new Date(a+(z-a)*(i+1)/s.length).toLocaleDateString("fr-FR")} : ${x}`).join("\n")}],
+["Assistant personnel","Idées de business","Pistes à tester sans stock.",["Ce que vous savez faire","Qui voulez-vous aider ?"],v=>["Service à la personne","Atelier en petit groupe","Guide PDF","Accompagnement à distance","Modèles prêts à remplir"].map((x,i)=>`${i+1}. ${x} : ${v[0]}, pour ${v[1]}\nTest : proposez-le à 5 personnes avant de créer quoi que ce soit.`).join("\n\n")]
+];
+const $=s=>document.querySelector(s),app=$("#app");
+const load=()=>{try{return JSON.parse(localStorage.getItem("iam")||"[]")}catch(e){return[]}};
+const store=a=>{try{localStorage.setItem("iam",JSON.stringify(a));return true}catch(e){return false}};
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=()=>fn(b);return b};
+const cats=[...new Set(T.map(t=>t[0]))];
+const icons=["M4 8h16v12H4zM9 8V4h6v4M4 13h16","M12 3v18M16 7H10a2.5 2.5 0 000 5h4a2.5 2.5 0 010 5H8","M3 11l9-8 9 8M5 10v10h14V10","M4 5h16v11H9l-5 4zM8 9h8M8 12h5","M12 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 17v4M17 19h4"];
+const ic=i=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg></span>`;
+const list=only=>cats.map((c,n)=>only===undefined||only===n?`<h2>${c}</h2><div class="grid">`+T.map((t,i)=>t[0]===c?`<a class="card" href="#o${i}">${ic(n)}<span><b>${t[1]}</b><small>${t[2]}</small></span></a>`:"").join("")+"</div>":"").join("");
+const home=()=>`<div class="hero"><h1>L'intelligence artificielle qui simplifie votre vie.</h1><p>20 outils gratuits, sans inscription.</p><a class="cta" href="#outils">Découvrir les outils</a></div><h2>Choisissez votre univers</h2><div class="grid cats">${cats.map((c,n)=>`<a class="card" href="#c${n}">${ic(n)}<span><b>${c}</b><small>4 outils</small></span></a>`).join("")}</div>`+list();
+const pages={
+apropos:`<h1>À propos</h1><p>IA MALIGNE réunit 20 outils simples pour l'emploi, l'argent, le quotidien, les réseaux sociaux et vos projets. Cette première version fonctionne avec des modèles et des calculs, sans intelligence artificielle générative.</p>`,
+offres:`<h1>Offres</h1><h2>Gratuit</h2><p>Les 20 outils de cette version.</p><h2>Premium : 9,90 € par mois</h2><p>Bientôt disponible. Aucun paiement n'est accepté pour le moment.</p><h2>VIP : 19,90 € par mois</h2><p>Bientôt disponible.</p>`,
+contact:`<h1>Contact</h1><p>${EMAIL?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:"Adresse de contact bientôt disponible."}</p><h2>Questions fréquentes</h2><p><b>Faut-il un compte ?</b> Non.<br><b>Où vont mes données ?</b> Elles restent sur votre appareil.</p>`,
+legal:`<h1>Mentions légales</h1><p>Éditeur : [à compléter]<br>Contact : [à compléter]<br>Hébergeur : [à compléter]</p><h2>Confidentialité</h2><p>Les informations saisies dans les outils sont traitées dans votre navigateur et ne nous sont pas envoyées. Un résultat n'est conservé sur votre appareil que si vous l'enregistrez. L'hébergeur peut traiter des données techniques, comme l'adresse IP. Les liens de recherche ouvrent des sites tiers.</p>`};
+function route(){
+const h=location.hash.slice(1),m=h.match(/^o(\d+)$/),t=m&&T[m[1]];scrollTo(0,0);
+if(t){app.innerHTML=`<h1>${t[1]}</h1><p>${t[2]}</p><form></form><div></div>`;const f=$("form"),out=app.lastChild;
+t[3].forEach(d=>{const[n,k,o]=d.split("|"),l=el("label",n),i=document.createElement(k==="a"?"textarea":k==="s"?"select":"input");if(k==="a")i.rows=5;if(k==="s")o.split(",").forEach(x=>i.add(new Option(x)));else{i.required=true;if(k==="d")i.type="date";if(k==="n")i.inputMode="decimal"}l.append(i);f.append(l)});
+f.append(el("button","Créer mon résultat"));
+f.onsubmit=e=>{e.preventDefault();const r=t[4]([...f.querySelectorAll("input,textarea,select")].map(i=>i.value.trim()))||"Rien à afficher : vérifiez le format de vos lignes.";
+out.replaceChildren(el("pre",r),btn("Copier",b=>navigator.clipboard.writeText(r).then(()=>b.textContent="Copié",()=>b.textContent="Sélectionnez le texte pour le copier")),btn("Enregistrer",b=>b.textContent=store([[t[1],r],...load()])?"Enregistré":"Enregistrement impossible"))}}
+else if(h==="espace"){app.innerHTML="<h1>Mes résultats</h1><p>Enregistrés sur cet appareil uniquement.</p>";const a=load();a.forEach((x,i)=>app.append(el("h2",x[0]),el("pre",x[1]),btn("Supprimer",()=>{a.splice(i,1);store(a);route()})));if(!a.length)app.append(el("p","Aucun résultat enregistré pour le moment."))}
+else{const c=h.match(/^c([0-4])$/);app.innerHTML=h==="outils"?"<h1>Les 20 outils</h1>"+list():c?list(+c[1]):pages[h]?`<div class="box">${pages[h]}</div>`:home()}
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash.slice(1)===(/^[oc]\d/.test(h)?"outils":h)));
+app.style.animation="none";app.offsetWidth;app.style.animation="";
+}
+onhashchange=route;route();
+</script></body></html>
